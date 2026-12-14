@@ -1,4 +1,4 @@
-import { createContext, useState, useEffect } from "react";
+import React, { createContext, useState, useEffect } from "react";
 import MQTT from "mqtt";
 
 export const tasmotaContext = createContext(null);
@@ -13,7 +13,7 @@ export const MQTTProvider = ({ children, host, port }) => {
     const topicsSubcribed = ['knil/#', 'tele/#', 'tasmota/discovery/+/config', 'stat/#'];
 
     useEffect(() => {
-        const client = MQTT.connect({ host, port, protocol: 'ws' });
+        const client = MQTT.connect({ host, port, protocol: 'mqtt' });
         setClienteMQTT(client);
 
         client.on('connect', () => {
